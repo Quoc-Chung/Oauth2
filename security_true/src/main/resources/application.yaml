@@ -1,0 +1,69 @@
+logging:
+  level:
+    org.springframework.security: DEBUG
+
+spring:
+  application:
+     name: security_true
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/auth_security?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Ch@/12345678
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 92194396626-bpliq5csbk4p0cjpr4iiqas7q1tr26c4.apps.googleusercontent.com
+            client-secret: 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
+            redirect-uri: http://localhost:8080/login/oauth2/code/google
+            scope:
+              - openid
+              - email
+              - profile
+          facebook:
+            client-id: 1918468009000168
+            client-secret: 37494f1bcc3da8ae30237727b46b28cd
+            redirect-uri: http://localhost:8080/login/oauth2/code/facebook
+            scope:
+              - public_profile
+          github:
+            client-id: Ov23liocTRfjQqrc2xss
+            client-secret: dedea6fe85c1b8ded98eab4545898da6539ad13e
+            redirect-uri: http://localhost:8080/login/oauth2/code/github
+            scope:
+              - read:user
+              - user:email
+              - user:follow
+              - read:org
+        provider:
+            google:
+              authorization-uri: https://accounts.google.com/o/oauth2/v2/auth?prompt=consent
+              token-uri: https://www.googleapis.com/oauth2/v4/token
+              user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+              user-name-attribute: sub
+            facebook:
+              authorization-uri: https://www.facebook.com/v19.0/dialog/oauth?auth_type=rerequest
+              token-uri: https://graph.facebook.com/v19.0/oauth/access_token
+              user-info-uri: https://graph.facebook.com/me?fields=id,name,email,picture
+              user-name-attribute: id
+            github:
+              authorization-uri: https://github.com/login/oauth/authorize?allow_signup=false&prompt=login
+              token-uri: https://github.com/login/oauth/access_token
+              user-info-uri: https://api.github.com/user
+              user-name-attribute: id
+
+
+jwt:
+  secret: rZqz8kCP5WhEx7Vg2znA3DMEh0v/ptcf3OgOQ9czO+W9aSt8HRJtV+zRaswl74UbCa8UexF+Y4P+T+rFhYsg7w==
+  expiration: 3600000
